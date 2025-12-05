@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>High Roller Sports Cards - TikTok Team Board</title>
+  <style>
+    :root {
+      --purple: #a020f0;
+      --red: #e32121;
+      --black: #050505;
+      --white: #ffffff;
+      --glass-bg: rgba(0, 0, 0, 0.9);
+      --taken-bg: rgba(80, 80, 80, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #2b063b, #050505 65%);
+      color: var(--white);
+    }
+
+    .board-wrapper {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 16px;
+      gap: 8px;
+    }
+
+    .header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(160,32,240,0.25), rgba(227,33,33,0.25));
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 0 20px rgba(0,0,0,0.7);
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 8px rgba(227,33,33,0.9);
+    }
+
+    .board {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 0 24px rgba(0,0,0,0.8);
+    }
+
+    .board-title {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+    }
+
+    .board-title span.highlight {
+      color: var(--purple);
+    }
+
+    .grid {
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      grid-auto-rows: minmax(0, 1fr);
+      gap: 6px;
+    }
+
+    .team-card {
+      position: relative;
+      border-radius: 12px;
+      padding: 4px 4px 4px 4px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: radial-gradient(circle at top, rgba(160,32,240,0.18), rgba(0,0,0,0.95));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.1s ease, background 0.1s ease, opacity 0.1s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 12px rgba(160,32,240,0.6);
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    .team-card.taken {
+      background: var(--taken-bg);
+      border-color: rgba(255,255,255,0.05);
+      opacity: 0.55;
+      box-shadow: none;
+    }
+
+    .team-abbrev {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .team-name {
+      font-size: 0.68rem;
+      opacity: 0.85;
+      line-height: 1.1;
+    }
+
+    .check-icon {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity 0.1s ease, transform 0.1s ease, background 0.1s ease, border-color 0.1s ease;
+    }
+
+    .team-card.taken .check-icon {
+      opacity: 1;
+      transform: scale(1);
+      background: var(--purple);
+      border-color: rgba(255,255,255,0.85);
+    }
+
+    .footer {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.7;
+    }
+
+    .footer .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(0,0,0,0.7);
+    }
+
+    /* Make it still usable on slightly smaller captures */
+    @media (max-width: 1400px) {
+      .grid {
+        gap: 4px;
+      }
+      .team-card {
+        padding: 3px;
+      }
+      .team-abbrev {
+        font-size: 0.7rem;
+      }
+      .team-name {
+        font-size: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="board-wrapper">
+    <header class="header">
+      <div class="header-left">
+        <div class="brand-name">High Roller Sports Cards</div>
+        <div class="subtitle">MLB Random Team / PYT Tracker</div>
+      </div>
+      <div class="header-right">
+        <div class="live-dot"></div>
+        <span>Live Fill Board</span>
+      </div>
+    </header>
+
+    <main class="board">
+      <div class="board-title">
+        <span>Tap to mark teams as <span class="highlight">taken</span></span>
+        <span>Reset by refreshing the page</span>
+      </div>
+      <div class="grid" id="teamGrid"></div>
+    </main>
+
+    <footer class="footer">
+      <div class="pill">TikTok Live Studio Overlay</div>
+      <div class="pill">Colors: Purple • Red • Black • White</div>
+    </footer>
+  </div>
+
+  <script>
+    const teams = [
+      { abbrev: "ATL", name: "Atlanta Braves" },
+      { abbrev: "MIA", name: "Miami Marlins" },
+      { abbrev: "NYM", name: "New York Mets" },
+      { abbrev: "PHI", name: "Philadelphia Phillies" },
+      { abbrev: "WSH", name: "Washington Nationals" },
+
+      { abbrev: "CHC", name: "Chicago Cubs" },
+      { abbrev: "CIN", name: "Cincinnati Reds" },
+      { abbrev: "MIL", name: "Milwaukee Brewers" },
+      { abbrev: "PIT", name: "Pittsburgh Pirates" },
+      { abbrev: "STL", name: "St. Louis Cardinals" },
+
+      { abbrev: "ARI", name: "Arizona Diamondbacks" },
+      { abbrev: "COL", name: "Colorado Rockies" },
+      { abbrev: "LAD", name: "Los Angeles Dodgers" },
+      { abbrev: "SD",  name: "San Diego Padres" },
+      { abbrev: "SF",  name: "San Francisco Giants" },
+
+      { abbrev: "BAL", name: "Baltimore Orioles" },
+      { abbrev: "BOS", name: "Boston Red Sox" },
+      { abbrev: "NYY", name: "New York Yankees" },
+      { abbrev: "TB",  name: "Tampa Bay Rays" },
+      { abbrev: "TOR", name: "Toronto Blue Jays" },
+
+      { abbrev: "CWS", name: "Chicago White Sox" },
+      { abbrev: "CLE", name: "Cleveland Guardians" },
+      { abbrev: "DET", name: "Detroit Tigers" },
+      { abbrev: "KC",  name: "Kansas City Royals" },
+      { abbrev: "MIN", name: "Minnesota Twins" },
+
+      { abbrev: "HOU", name: "Houston Astros" },
+      { abbrev: "LAA", name: "Los Angeles Angels" },
+      { abbrev: "OAK", name: "Oakland Athletics" },
+      { abbrev: "SEA", name: "Seattle Mariners" },
+      { abbrev: "TEX", name: "Texas Rangers" }
+    ];
+
+    const grid = document.getElementById("teamGrid");
+
+    teams.forEach(team => {
+      const card = document.createElement("div");
+      card.className = "team-card";
+      card.dataset.abbrev = team.abbrev;
+
+      const abbrevEl = document.createElement("div");
+      abbrevEl.className = "team-abbrev";
+      abbrevEl.textContent = team.abbrev;
+
+      const nameEl = document.createElement("div");
+      nameEl.className = "team-name";
+      nameEl.textContent = team.name;
+
+      const checkEl = document.createElement("div");
+      checkEl.className = "check-icon";
+      checkEl.textContent = "✓";
+
+      card.appendChild(abbrevEl);
+      card.appendChild(nameEl);
+      card.appendChild(checkEl);
+
+      card.addEventListener("click", () => {
+        card.classList.toggle("taken");
+      });
+
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
